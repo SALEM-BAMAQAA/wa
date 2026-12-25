@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واتساب مباشر</title>
+<meta name="claude:search" content="أداة بسيطة لفتح محادثة واتساب مع أي رقم بدون حفظه في جهات الاتصال. تكتب الرقم ورسالة اختيارية ثم تضغط زر فتح المحادثة. بدون إعلانات، وتحفظ آخر الأرقام في المتصفح. Click to chat, WhatsApp without saving contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f3d35,#0a1f1b);--card:light-dark(#ffffff,#13302a);--ink:light-dark(#10211d,#e8f3ef);--soft:light-dark(#5b6f69,#9db8af);--line:light-dark(#d6e2de,#2a4b43);--acc:#25d366;--acc2:light-dark(#0f7a5c,#4fe08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{color:#e8f7f0;padding:28px 18px 18px;max-width:560px;margin:auto}
+h1{margin:0;font-size:34px;line-height:1.1;font-weight:700}
+header p{margin:6px 0 0;opacity:.8}
+main{max-width:560px;margin:auto;padding:0 14px 32px}
+.card{background:var(--card);border-radius:22px;padding:20px 18px;box-shadow:0 10px 30px #0004}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px;color:var(--soft)}
+.row{display:flex;gap:8px;direction:ltr}
+select,input,textarea{font:inherit;font-size:18px;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:14px;padding:12px;min-height:52px;width:100%}
+select{width:auto;flex:none;font-size:16px}
+input#num{letter-spacing:.5px;direction:ltr;text-align:left}
+textarea{min-height:90px;resize:vertical;font-size:16px}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--acc2)}
+.f{margin-bottom:16px}
+.hint{font-size:13px;color:var(--soft);margin-top:6px;direction:ltr;text-align:right;min-height:20px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:var(--acc);color:#05341f;font-weight:700;font-size:19px;border-radius:16px;min-height:58px;margin-top:4px}
+.go[aria-disabled=true]{opacity:.4;pointer-events:none}
+.go svg{width:26px;height:26px}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tools button{flex:1;font:inherit;font-size:15px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,.go:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+h2{color:#e8f7f0;font-size:18px;margin:26px 4px 10px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;gap:8px}
+li a{flex:1;display:flex;justify-content:space-between;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;border-radius:14px;padding:10px 14px;min-height:50px;direction:ltr}
+li a span{color:var(--soft);font-size:13px}
+li button{flex:none;width:50px;border:0;border-radius:14px;background:var(--card);color:var(--soft);font-size:20px;cursor:pointer}
+.empty{color:#cfe6dd;opacity:.7;font-size:14px;padding:0 4px}
+</style>
+<header>
+<h1>واتساب مباشر</h1>
+<p>راسل أي رقم بدون ما تحفظه، وبدون إعلانات.</p>
+</header>
+<main>
+<style>
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.apps input{position:absolute;opacity:0;width:1px;height:1px}
+.apps label{margin:0;display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--line);border-radius:14px;font-size:16px;color:var(--ink);cursor:pointer;text-align:center;padding:6px}
+.apps input:checked+label{border-color:var(--acc2);background:color-mix(in srgb,var(--acc) 18%,transparent);font-weight:700}
+.apps input:focus-visible+label{outline:3px solid var(--acc2);outline-offset:2px}
+</style>
+<div class="card">
+  <div class="apps" role="radiogroup" aria-label="التطبيق">
+    <input type="radio" name="app" id="appWa" value="com.whatsapp" checked><label for="appWa">واتساب العادي</label>
+    <input type="radio" name="app" id="appBiz" value="com.whatsapp.w4b"><label for="appBiz">واتساب الأعمال</label>
+  </div>
+  <div class="f">
+    <label for="num">رقم الجوال</label>
+    <div class="row">
+      <select id="cc" aria-label="مفتاح الدولة">
+        <option value="966">🇸🇦 966+</option>
+        <option value="967">🇾🇪 967+</option>
+        <option value="971">🇦🇪 971+</option>
+        <option value="965">🇰🇼 965+</option>
+        <option value="974">🇶🇦 974+</option>
+        <option value="973">🇧🇭 973+</option>
+        <option value="968">🇴🇲 968+</option>
+        <option value="20">🇪🇬 20+</option>
+        <option value="962">🇯🇴 962+</option>
+        <option value="60">🇲🇾 60+</option>
+        <option value="">رقم دولي كامل</option>
+      </select>
+      <input id="num" type="tel" inputmode="tel" autocomplete="off" placeholder="05xxxxxxxx">
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+  <div class="f">
+    <label for="msg">رسالة (اختياري)</label>
+    <textarea id="msg" placeholder="اكتب رسالة تنفتح جاهزة في المحادثة"></textarea>
+  </div>
+  <a id="go" class="go" href="#" target="_blank" rel="noopener" aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+    فتح المحادثة
+  </a>
+  <div class="tools">
+    <button id="clr" type="button">مسح</button>
+    <button id="cp" type="button">نسخ الرابط</button>
+  </div>
+</div>
+<h2>آخر الأرقام</h2>
+<ul id="recent"></ul>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const num=$('num'),cc=$('cc'),msg=$('msg'),go=$('go'),hint=$('hint'),rec=$('recent');
+const KEY='wa-direct-recent',CC='wa-direct-cc';
+let list=[];
+try{list=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+try{const s=localStorage.getItem(CC);if(s!==null)cc.value=s}catch(e){}
+
+function full(){
+  let d=num.value.replace(/[^\d+]/g,'');
+  if(!d)return '';
+  if(d.startsWith('+'))return d.slice(1).replace(/\D/g,'');
+  d=d.replace(/\D/g,'');
+  if(d.startsWith('00'))return d.slice(2);
+  const c=cc.value;
+  if(!c)return d;
+  if(d.startsWith(c)&&d.length>c.length+7)return d;
+  return c+d.replace(/^0+/,'');
+}
+const APPK='wa-direct-app',android=/android/i.test(navigator.userAgent);
+try{const a=localStorage.getItem(APPK);if(a==='com.whatsapp.w4b')$('appBiz').checked=true}catch(e){}
+function pkg(){return $('appBiz').checked?'com.whatsapp.w4b':'com.whatsapp'}
+function link(n,withText=true){
+  const t=withText?msg.value.trim():'';
+  const web='https://wa.me/'+n+(t?'?text='+encodeURIComponent(t):'');
+  if(!android)return web;
+  return 'intent://send/?phone='+n+(t?'&text='+encodeURIComponent(t):'')+'#Intent;scheme=whatsapp;package='+pkg()+';S.browser_fallback_url='+encodeURIComponent(web)+';end';
+}
+for(const r of document.querySelectorAll('[name=app]'))r.addEventListener('change',()=>{try{localStorage.setItem(APPK,pkg())}catch(e){}update();draw()});
+function update(){
+  const n=full();
+  const ok=n.length>=8;
+  go.href=ok?link(n):'#';
+  go.setAttribute('aria-disabled',ok?'false':'true');
+  hint.textContent=n?'+'+n:'';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function draw(){
+  if(!list.length){rec.innerHTML='<li class="empty">الأرقام اللي تراسلها تظهر هنا.</li>';return}
+  rec.innerHTML=list.map((x,i)=>`<li><a href="${esc(link(x.n,false))}" target="_blank" rel="noopener" data-i="${i}">+${esc(x.n)}<span>${esc(x.d)}</span></a><button type="button" data-del="${i}" aria-label="حذف">×</button></li>`).join('');
+}
+function save(n){
+  list=list.filter(x=>x.n!==n);
+  const d=new Date();
+  list.unshift({n,d:d.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'})});
+  list=list.slice(0,15);
+  try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}
+  draw();
+}
+num.addEventListener('input',update);
+msg.addEventListener('input',update);
+cc.addEventListener('change',()=>{try{localStorage.setItem(CC,cc.value)}catch(e){}update()});
+go.addEventListener('click',()=>{const n=full();if(n.length>=8)setTimeout(()=>save(n),50)});
+$('clr').addEventListener('click',()=>{num.value='';msg.value='';update();num.focus()});
+$('cp').addEventListener('click',async e=>{
+  const n=full();if(n.length<8)return;
+  const t=msg.value.trim();
+  try{await navigator.clipboard.writeText('https://wa.me/'+n+(t?'?text='+encodeURIComponent(t):''));e.target.textContent='تم النسخ ✓'}catch(err){e.target.textContent='ما قدرت أنسخ'}
+  setTimeout(()=>e.target.textContent='نسخ الرابط',1500);
+});
+rec.addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');
+  if(b){list.splice(+b.dataset.del,1);try{localStorage.setItem(KEY,JSON.stringify(list))}catch(err){}draw()}
+});
+draw();update();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
